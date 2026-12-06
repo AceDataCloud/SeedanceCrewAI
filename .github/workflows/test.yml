@@ -20,7 +20,7 @@ jobs:
       - name: Install built wheel in a clean environment
         run: |
           uv venv /tmp/service-wheel --python ${{ matrix.python }}
-          uv pip install --python /tmp/service-wheel/bin/python dist/crewai_seedance-0.1.0-py3-none-any.whl
+          uv pip install --python /tmp/service-wheel/bin/python dist/crewai_seedance-*-py3-none-any.whl
           /tmp/service-wheel/bin/python -c 'from seedance_crewai import SeedanceGenerateVideoTool, SeedanceRetrieveTaskTool; t = SeedanceRetrieveTaskTool(api_key="fixture"); assert "fixture" not in str(t.model_dump()); assert "task_id" in t.args_schema.model_fields; print("clean wheel import and schema passed")'
       - name: Install and inspect public PyPI package
         run: |
