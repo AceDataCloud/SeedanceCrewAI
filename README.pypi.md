@@ -2,11 +2,17 @@
 
 Independent native **Seedance** video tools for CrewAI. Provided by **Ace Data Cloud**, not an official Seedance or CrewAI product. This is a standalone service package; no all-services bundle or generic provider setup is required.
 
-[简体中文](https://github.com/AceDataCloud/SeedanceCrewAI/blob/8c5ed37d28f2110987d478ed5010df39907b929e/readme/README_zh_Hans.md) · [Current models and prices](https://platform.acedata.cloud/models?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen&utm_content=seedancecrewai_package_pricing)
+[简体中文](https://github.com/AceDataCloud/SeedanceCrewAI/blob/8c5ed37d28f2110987d478ed5010df39907b929e/readme/README_zh_Hans.md) · [Current models and prices](https://platform.acedata.cloud/models?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen)
 
 ## 1. Install the stable release
 
-The Ace-maintained **Seedance** native CrewAI tools are merged on main and released as **0.1.0**. This is a standalone service package. It is **not an official CrewAI/AMP catalog listing**, and no PyPI publication is claimed yet. Install the public wheel with its exact SHA256:
+Install the published package from [PyPI](https://pypi.org/project/crewai-seedance/):
+
+```bash
+python -m pip install crewai-seedance
+```
+
+For a hash-pinned installation of the original release, use the wheel below.
 
 ```bash
 uv add 'crewai-seedance @ https://github.com/AceDataCloud/SeedanceCrewAI/releases/download/v0.1.0/crewai_seedance-0.1.0-py3-none-any.whl#sha256=3b0f4decb7b5e85775e5461c8d433c0976f6316cbc4e4d2e202fd1d14f8ee1da'
@@ -18,13 +24,13 @@ Or install the exact merged source:
 uv add 'crewai-seedance @ git+https://github.com/AceDataCloud/SeedanceCrewAI.git@8c5ed37d28f2110987d478ed5010df39907b929e'
 ```
 
-[Stable release](https://github.com/AceDataCloud/SeedanceCrewAI/releases/tag/v0.1.0) · [Merged source](https://github.com/AceDataCloud/SeedanceCrewAI/commit/8c5ed37d28f2110987d478ed5010df39907b929e). Tags and pages are informational; the immutable source SHA or wheel SHA256 binds the artifact. Historical previews remain unchanged and are not the recommended version. When an existing authorized PyPI publisher can publish after the shared new-project quota resets, the normal `uv add crewai-seedance` command will become available; do not assume publication before registry readback.
+[Stable release](https://github.com/AceDataCloud/SeedanceCrewAI/releases/tag/v0.1.0) · [Merged source](https://github.com/AceDataCloud/SeedanceCrewAI/commit/8c5ed37d28f2110987d478ed5010df39907b929e). Tags and pages are informational; the immutable source SHA or wheel SHA256 binds the artifact. Historical previews remain unchanged and are not the recommended version.
 
 CrewAI requires Python3.10–3.13. Complete Linux installation, tests and clean-wheel checks passed. Intel macOS may lack the mandatory lancedb wheel; use a supported Linux environment instead of skipping dependencies for production.
 
 ## 2. Register / sign in and get your own API Token
 
-1. Open [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen&utm_content=seedancecrewai_package_api_key); register and sign in.
+1. Open [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen); register and sign in.
 2. Open **General application**, check **Seedance** service access, current model price and balance. A service-specific application can only use its entitled service.
 3. Copy the selected API Key using icon **1**, or **Manage Keys** **2** → **Create** for a separate `Seedance CrewAI` key.
 
@@ -37,6 +43,10 @@ CrewAI requires Python3.10–3.13. Complete Linux installation, tests and clean-
 Historical authentic Ace screenshots reused unchanged from SunoDify commit `8d3d03570e73324220f111f7fe343da0792a8071`, retrieved 2026-10-18. The second image's old name `Dify tutorial` is an example only: use `Seedance CrewAI`. No visible real credential is included; [image sources](https://raw.githubusercontent.com/AceDataCloud/SeedanceCrewAI/8c5ed37d28f2110987d478ed5010df39907b929e/assets/tutorial/source.json).
 
 Set the raw consumer Token in environment variable `ACEDATACLOUD_API_KEY` through secure terminal input or a secret manager. It is not a `platform-...` management Token and must not include `Bearer `, spaces or quotation marks. Never place it in prompts, screenshots, committed `.env` or workflow exports. `api_key=...` may be supplied from secure credential storage and is excluded from serialization.
+
+```bash
+export ACEDATACLOUD_API_KEY="YOUR_APPLICATION_API_KEY"
+```
 
 ## 3. Add the named native tools
 
@@ -61,7 +71,7 @@ The two discoverable tool names are **Seedance by Ace Data Cloud - Generate Vide
 
 Structured `content`: text, image URL (+ first/last/reference role), audio URL (+ reference_audio), video URL (+ reference_video). Lowercase `resolution` (`480p/720p/1080p/4k`), `ratio`, optional duration -1..30, frames, seed, camerafixed, watermark, generate_audio and return_last_frame. Availability and valid combinations depend on the selected public model. This package does not expose web search, callbacks, expiry, priority or provider admin fields.
 
-Check [the current model catalog and price](https://platform.acedata.cloud/models?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen&utm_content=seedancecrewai_package_first_use) before calling; model IDs are passed unchanged and no substitute model is added. The following values are examples from the pinned current API contract, not permanent defaults. **Executing generation is billable**; this guide does not run it.
+Check [the current model catalog and price](https://platform.acedata.cloud/models?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen) before calling; model IDs are passed unchanged and no substitute model is added. The following values are examples from the pinned current API contract, not permanent defaults. **Executing generation is billable**; this guide does not run it.
 
 ```python
 import json
