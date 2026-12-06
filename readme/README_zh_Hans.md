@@ -36,9 +36,7 @@ Python3.10–3.13。Linux完整依赖/测试/干净wheel已通过；Intel macOS�
 
 4. 按需设过期、额度限制。Allowed APIs启用时同时允许 `/seedance/videos`、`/seedance/tasks`。
 
-![创建专用Key的真实历史截图](../assets/tutorial/create-api-key-en.png)
-
-2026-10-18从SunoDify固定SHA `8d3d03570e73324220f111f7fe343da0792a8071` 原样复用。第二图历史名字Dify tutorial只是例子，这里填 `Seedance CrewAI`；没有可见真实凭据。[来源](../assets/tutorial/source.json)。
+2026-10-18从SunoDify固定SHA `8d3d03570e73324220f111f7fe343da0792a8071` 原样复用。没有可见真实凭据。[来源](../assets/tutorial/source.json)。
 
 将原始API消费者Token安全写入环境变量 `ACEDATACLOUD_API_KEY`，不加Bearer/空格/引号，不用platform管理Token，不写prompt、截图或提交.env。可由密钥存储传入api_key参数，序列化不包含它。
 
